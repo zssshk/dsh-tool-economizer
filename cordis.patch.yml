@@ -1,0 +1,23 @@
+# dsh-tool-economizer bundle patch
+#
+# 由 profile 的 bundles 加载时，DSH 会把本文件当作 overlay patch 读入，
+# 注册 tool-economizer 实例。阈值是 TokenEconomizer 的默认值
+#（p=10 个 prompt 跨 ≥m=2 个会话未用，或 s=5 个会话未用）；保护清单
+#（ui_*/remote_*/redteam_*/glob/grep 等）硬编码在插件里，配置改不掉。
+# 状态文件默认在 DSH 主机 ~/.dsh/tool-economizer/state.json，首次启动
+# 时用包内 seed/state.json（2026-11-28 的 25 会话审计）冷启动。
+- insert:
+  - id: tool-economizer
+    name: 'dsh-tool-economizer'
+    config:
+      enabled: true
+      pruningEnabled: true
+      microSkillsEnabled: true
+      promptsThreshold: 10
+      sessionsThreshold: 2
+      sessionsUnusedThreshold: 5
+      minSubstantivePrompts: 3
+      minDefChars: 0
+      maxPruned: 40
+      maxInjectedSkills: 5
+      confirmSessions: 3

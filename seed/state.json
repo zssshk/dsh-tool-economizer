@@ -1,0 +1,1378 @@
+{
+ "version": 1,
+ "sessionsObserved": 25,
+ "generatedAt": "2026-11-28T06:57:56.536Z",
+ "generatedFrom": "audit of 25 sessions (2026-11-28T06:50:31.883Z)",
+ "tools": {
+  "ask_user_question": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1419,
+   "pinned": false
+  },
+  "bash": {
+   "calls": 1632,
+   "sessionsUsed": 21,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 2280,
+   "pinned": false
+  },
+  "create_goal": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 577,
+   "pinned": false
+  },
+  "create_worktree": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 696,
+   "pinned": false
+  },
+  "edit": {
+   "calls": 31,
+   "sessionsUsed": 8,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1151,
+   "pinned": false
+  },
+  "get_goal": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 170,
+   "pinned": false
+  },
+  "glob": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 750,
+   "pinned": false
+  },
+  "grep": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 702,
+   "pinned": false
+  },
+  "interrupt_agent": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 506,
+   "pinned": false
+  },
+  "job_kill": {
+   "calls": 8,
+   "sessionsUsed": 5,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 370,
+   "pinned": false
+  },
+  "job_list": {
+   "calls": 2,
+   "sessionsUsed": 2,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 168,
+   "pinned": false
+  },
+  "job_output": {
+   "calls": 37,
+   "sessionsUsed": 11,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 615,
+   "pinned": false
+  },
+  "list_agents": {
+   "calls": 5,
+   "sessionsUsed": 1,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 799,
+   "pinned": false
+  },
+  "list_mcp_resource_templates": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 343,
+   "pinned": false
+  },
+  "list_mcp_resources": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 317,
+   "pinned": false
+  },
+  "mcp__poc-collection__poc_get": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 569,
+   "pinned": false
+  },
+  "mcp__poc-collection__poc_read_file": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 501,
+   "pinned": false
+  },
+  "mcp__poc-collection__poc_recent": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 213,
+   "pinned": false
+  },
+  "mcp__poc-collection__poc_refresh": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 176,
+   "pinned": false
+  },
+  "mcp__poc-collection__poc_search": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 545,
+   "pinned": false
+  },
+  "mcp__poc-collection__poc_stats": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 161,
+   "pinned": false
+  },
+  "poc_get": {
+   "calls": 2,
+   "sessionsUsed": 2,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 413,
+   "pinned": false
+  },
+  "poc_index": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 161,
+   "pinned": false
+  },
+  "poc_read_file": {
+   "calls": 5,
+   "sessionsUsed": 2,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 414,
+   "pinned": false
+  },
+  "poc_recent": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 173,
+   "pinned": false
+  },
+  "poc_refresh": {
+   "calls": 1,
+   "sessionsUsed": 1,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 136,
+   "pinned": false
+  },
+  "poc_search": {
+   "calls": 17,
+   "sessionsUsed": 2,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 495,
+   "pinned": false
+  },
+  "poc_stats": {
+   "calls": 2,
+   "sessionsUsed": 2,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 117,
+   "pinned": false
+  },
+  "privacy_block_status": {
+   "calls": 1,
+   "sessionsUsed": 1,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 195,
+   "pinned": false
+  },
+  "purge_apply": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 197,
+   "pinned": false
+  },
+  "purge_revert": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 162,
+   "pinned": false
+  },
+  "purge_status": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 168,
+   "pinned": false
+  },
+  "ralph": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 826,
+   "pinned": false
+  },
+  "read": {
+   "calls": 33,
+   "sessionsUsed": 6,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 438,
+   "pinned": false
+  },
+  "read_image": {
+   "calls": 4,
+   "sessionsUsed": 2,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 389,
+   "pinned": false
+  },
+  "read_mcp_resource": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 353,
+   "pinned": false
+  },
+  "redteam_access_add": {
+   "calls": 1,
+   "sessionsUsed": 1,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 561,
+   "pinned": false
+  },
+  "redteam_access_list": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 160,
+   "pinned": false
+  },
+  "redteam_agent_slot": {
+   "calls": 56,
+   "sessionsUsed": 3,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 859,
+   "pinned": false
+  },
+  "redteam_asset": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 984,
+   "pinned": false
+  },
+  "redteam_asset_add": {
+   "calls": 46,
+   "sessionsUsed": 8,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 2275,
+   "pinned": false
+  },
+  "redteam_asset_assess": {
+   "calls": 23,
+   "sessionsUsed": 2,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 576,
+   "pinned": false
+  },
+  "redteam_asset_get": {
+   "calls": 10,
+   "sessionsUsed": 5,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 257,
+   "pinned": false
+  },
+  "redteam_asset_graph": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 299,
+   "pinned": false
+  },
+  "redteam_asset_link": {
+   "calls": 7,
+   "sessionsUsed": 1,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 500,
+   "pinned": false
+  },
+  "redteam_asset_next": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 310,
+   "pinned": false
+  },
+  "redteam_asset_query": {
+   "calls": 29,
+   "sessionsUsed": 13,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 983,
+   "pinned": false
+  },
+  "redteam_asset_stats": {
+   "calls": 5,
+   "sessionsUsed": 3,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 176,
+   "pinned": false
+  },
+  "redteam_asset_test": {
+   "calls": 93,
+   "sessionsUsed": 15,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1028,
+   "pinned": false
+  },
+  "redteam_asset_timeline": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 276,
+   "pinned": false
+  },
+  "redteam_attack_chain": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 289,
+   "pinned": false
+  },
+  "redteam_attack_file_add": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1006,
+   "pinned": false
+  },
+  "redteam_attack_file_list": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 221,
+   "pinned": false
+  },
+  "redteam_attack_path": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 273,
+   "pinned": false
+  },
+  "redteam_attention": {
+   "calls": 6,
+   "sessionsUsed": 2,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 754,
+   "pinned": false
+  },
+  "redteam_batch": {
+   "calls": 14,
+   "sessionsUsed": 10,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 708,
+   "pinned": false
+  },
+  "redteam_chain": {
+   "calls": 2,
+   "sessionsUsed": 2,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 163,
+   "pinned": false
+  },
+  "redteam_chain_add": {
+   "calls": 74,
+   "sessionsUsed": 10,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 2242,
+   "pinned": false
+  },
+  "redteam_cleanup": {
+   "calls": 30,
+   "sessionsUsed": 6,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 643,
+   "pinned": false
+  },
+  "redteam_credential_add": {
+   "calls": 29,
+   "sessionsUsed": 8,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1086,
+   "pinned": false
+  },
+  "redteam_credential_list": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 221,
+   "pinned": false
+  },
+  "redteam_data_proof": {
+   "calls": 4,
+   "sessionsUsed": 3,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1012,
+   "pinned": false
+  },
+  "redteam_domain_index": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 170,
+   "pinned": false
+  },
+  "redteam_engagement_open": {
+   "calls": 5,
+   "sessionsUsed": 3,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 392,
+   "pinned": false
+  },
+  "redteam_host": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1366,
+   "pinned": false
+  },
+  "redteam_http_evidence_add": {
+   "calls": 69,
+   "sessionsUsed": 13,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 734,
+   "pinned": false
+  },
+  "redteam_next_action": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 302,
+   "pinned": false
+  },
+  "redteam_pivot_probe": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 454,
+   "pinned": false
+  },
+  "redteam_poc_add": {
+   "calls": 2,
+   "sessionsUsed": 1,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 2371,
+   "pinned": false
+  },
+  "redteam_poc_get": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 319,
+   "pinned": false
+  },
+  "redteam_poc_list": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 320,
+   "pinned": false
+  },
+  "redteam_poc_search": {
+   "calls": 11,
+   "sessionsUsed": 3,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1415,
+   "pinned": false
+  },
+  "redteam_poc_update": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 638,
+   "pinned": false
+  },
+  "redteam_poc_use": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 262,
+   "pinned": false
+  },
+  "redteam_preflight": {
+   "calls": 2,
+   "sessionsUsed": 2,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 389,
+   "pinned": false
+  },
+  "redteam_report": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 368,
+   "pinned": false
+  },
+  "redteam_report_targets": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 305,
+   "pinned": false
+  },
+  "redteam_role_prompt": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 325,
+   "pinned": false
+  },
+  "redteam_role_prompt_reset": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 272,
+   "pinned": false
+  },
+  "redteam_roles": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 128,
+   "pinned": false
+  },
+  "redteam_scope_check": {
+   "calls": 1,
+   "sessionsUsed": 1,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 331,
+   "pinned": false
+  },
+  "redteam_score_hit": {
+   "calls": 35,
+   "sessionsUsed": 5,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 2287,
+   "pinned": false
+  },
+  "redteam_score_list": {
+   "calls": 15,
+   "sessionsUsed": 6,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 194,
+   "pinned": false
+  },
+  "redteam_score_point_save": {
+   "calls": 1,
+   "sessionsUsed": 1,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 590,
+   "pinned": false
+  },
+  "redteam_score_report": {
+   "calls": 2,
+   "sessionsUsed": 2,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 375,
+   "pinned": false
+  },
+  "redteam_session_bind": {
+   "calls": 1,
+   "sessionsUsed": 1,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 234,
+   "pinned": false
+  },
+  "redteam_session_check": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 269,
+   "pinned": false
+  },
+  "redteam_session_info": {
+   "calls": 16,
+   "sessionsUsed": 16,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 159,
+   "pinned": false
+  },
+  "redteam_sessions": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 227,
+   "pinned": false
+  },
+  "redteam_shot_add": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1197,
+   "pinned": false
+  },
+  "redteam_shot_delete": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 233,
+   "pinned": false
+  },
+  "redteam_shot_list": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 239,
+   "pinned": false
+  },
+  "redteam_template_refresh": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 474,
+   "pinned": false
+  },
+  "redteam_tunnel_add": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1577,
+   "pinned": false
+  },
+  "redteam_tunnel_list": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 319,
+   "pinned": false
+  },
+  "redteam_tunnel_update": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 683,
+   "pinned": false
+  },
+  "redteam_vuln_add": {
+   "calls": 42,
+   "sessionsUsed": 14,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1347,
+   "pinned": false
+  },
+  "redteam_vuln_query": {
+   "calls": 15,
+   "sessionsUsed": 9,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 531,
+   "pinned": false
+  },
+  "redteam_vuln_update": {
+   "calls": 14,
+   "sessionsUsed": 7,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 596,
+   "pinned": false
+  },
+  "redteam_web_list": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 223,
+   "pinned": false
+  },
+  "redteam_webshell_add": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1038,
+   "pinned": false
+  },
+  "redteam_webshell_list": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 255,
+   "pinned": false
+  },
+  "redteam_webshell_update": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 395,
+   "pinned": false
+  },
+  "remote_create_session": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1358,
+   "pinned": false
+  },
+  "remote_download_file": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1183,
+   "pinned": false
+  },
+  "remote_get_operation": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 639,
+   "pinned": false
+  },
+  "remote_interrupt_session": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1118,
+   "pinned": false
+  },
+  "remote_list_hosts": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 389,
+   "pinned": false
+  },
+  "remote_list_presets": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 694,
+   "pinned": false
+  },
+  "remote_list_sessions": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 769,
+   "pinned": false
+  },
+  "remote_list_workspaces": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 552,
+   "pinned": false
+  },
+  "remote_read_session": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1188,
+   "pinned": false
+  },
+  "remote_select_preset": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1109,
+   "pinned": false
+  },
+  "remote_send_message": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1361,
+   "pinned": false
+  },
+  "remote_upload_file": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1522,
+   "pinned": false
+  },
+  "remote_wait_sessions": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1248,
+   "pinned": false
+  },
+  "schedule_create": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 2590,
+   "pinned": false
+  },
+  "schedule_edit": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1441,
+   "pinned": false
+  },
+  "schedule_list": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 505,
+   "pinned": false
+  },
+  "schedule_view": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 183,
+   "pinned": false
+  },
+  "send_message": {
+   "calls": 85,
+   "sessionsUsed": 13,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 459,
+   "pinned": false
+  },
+  "session_event_read": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 588,
+   "pinned": false
+  },
+  "session_event_search": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1023,
+   "pinned": false
+  },
+  "session_event_trace": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 389,
+   "pinned": false
+  },
+  "session_search": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1672,
+   "pinned": false
+  },
+  "session_trace": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 304,
+   "pinned": false
+  },
+  "skill": {
+   "calls": 16,
+   "sessionsUsed": 10,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 332,
+   "pinned": false
+  },
+  "subagent": {
+   "calls": 28,
+   "sessionsUsed": 3,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1614,
+   "pinned": false
+  },
+  "subagent_fork": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1721,
+   "pinned": false
+  },
+  "team_task_create": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 613,
+   "pinned": false
+  },
+  "team_task_get": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 252,
+   "pinned": false
+  },
+  "team_task_list": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 772,
+   "pinned": false
+  },
+  "team_task_update": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 1092,
+   "pinned": false
+  },
+  "terminal_close": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 265,
+   "pinned": false
+  },
+  "terminal_list": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 149,
+   "pinned": false
+  },
+  "terminal_open": {
+   "calls": 1,
+   "sessionsUsed": 1,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 587,
+   "pinned": false
+  },
+  "terminal_read": {
+   "calls": 3,
+   "sessionsUsed": 1,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 449,
+   "pinned": false
+  },
+  "terminal_send": {
+   "calls": 5,
+   "sessionsUsed": 1,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 791,
+   "pinned": false
+  },
+  "terminal_signal": {
+   "calls": 2,
+   "sessionsUsed": 1,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 453,
+   "pinned": false
+  },
+  "todo_write": {
+   "calls": 6,
+   "sessionsUsed": 3,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 856,
+   "pinned": false
+  },
+  "ui_compose": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 18150,
+   "pinned": false
+  },
+  "ui_patch": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 4275,
+   "pinned": false
+  },
+  "ui_render": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 16780,
+   "pinned": false
+  },
+  "ui_render_widget": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 4782,
+   "pinned": false
+  },
+  "update_goal": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 984,
+   "pinned": false
+  },
+  "user_terminal_list": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 391,
+   "pinned": false
+  },
+  "user_terminal_read": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 438,
+   "pinned": false
+  },
+  "wait_agent": {
+   "calls": 9,
+   "sessionsUsed": 1,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 476,
+   "pinned": false
+  },
+  "web_fetch": {
+   "calls": 1,
+   "sessionsUsed": 1,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 242,
+   "pinned": false
+  },
+  "web_search": {
+   "calls": 3,
+   "sessionsUsed": 2,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 324,
+   "pinned": false
+  },
+  "working_directory": {
+   "calls": 0,
+   "sessionsUsed": 0,
+   "sessionsUnused": 25,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 360,
+   "pinned": false
+  },
+  "write": {
+   "calls": 57,
+   "sessionsUsed": 19,
+   "sessionsUnused": 0,
+   "promptsSinceUse": 0,
+   "lastUsedSession": null,
+   "defChars": 854,
+   "pinned": false
+  }
+ },
+ "lessons": [],
+ "recentFailures": {}
+}
