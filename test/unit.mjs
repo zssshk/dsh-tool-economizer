@@ -17,6 +17,7 @@ import {
   confirmedLessons,
   proposeLesson,
   rejectLesson,
+  renderPrunedNotice,
   renderSkillsSection,
 } from '../lib/lessons.js';
 
@@ -98,10 +99,16 @@ check('2 sessions still proposed', b.lesson.status === 'proposed');
 const c = confirmLesson(st, a.lesson.id, 'sess-c', 3);
 check('3rd session confirms', c?.status === 'confirmed');
 check('confirmed listed', confirmedLessons(st).length === 1);
-const section = renderSkillsSection(st, ['session_search', 'ralph'], 5);
+const section = renderSkillsSection(st, 5);
 check('section has lesson', section.includes('先查端口再断定服务挂了'));
-check('section lists pruned', section.includes('session_search') && section.includes('ralph'));
-check('empty section', renderSkillsSection(freshState(), [], 5) === '');
+check('skills section no longer lists pruned names', !section.includes('session_search') && !section.includes('ralph'));
+check('empty section', renderSkillsSection(freshState(), 5) === '');
+// --- 被精简工具名字提示（v0.1.2）：独立短句，只列名字、不带定义 ---
+check('pruned notice empty -> empty string', renderPrunedNotice([]) === '');
+const notice = renderPrunedNotice(['session_search', 'ralph']);
+check('pruned notice has sentence', notice.startsWith('以下工具已精简（定义不在上下文中），如需使用请用 economizer restore_tool 恢复：'));
+check('pruned notice lists names', notice.includes('session_search') && notice.includes('ralph'));
+check('pruned notice is one line', !notice.includes('\n'));
 const rej = proposeLesson(st, 'sess-a', '错的经验', '不要这样做。');
 rejectLesson(st, rej.lesson.id);
 check('rejected not confirmed', confirmedLessons(st).length === 1);

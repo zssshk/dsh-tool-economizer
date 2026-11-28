@@ -4,7 +4,8 @@
  * - 注册 1 个 economizer 工具；
  * - agent/created 时按审计种子精简（restrict 拿到期望的 deny 表，
  *   不含任何受保护工具）；
- * - 注入的系统提示词段含已精简工具名单；
+ * - 注入的被精简工具名字提示段（tool-economizer:pruned-tools）含恢复
+ *   办法，经验段（tool-economizer:micro-skills）只含已确认经验；
  * - tools/result + pre-step + disposed 结算进状态文件；
  * - economizer restore_tool 恢复单个工具（pin 住、restrict 重算）；
  * - lesson 提议→3 会话确认→下一会话注入。
@@ -88,8 +89,11 @@ check('pruned set has schedule_create', deniedA.includes('schedule_create'));
 check('pruned set excludes ui_render', !deniedA.includes('ui_render'));
 check('pruned set excludes redteam_*', deniedA.every((n) => !n.startsWith('redteam_')));
 check('pruned set excludes remote_*', deniedA.every((n) => !n.startsWith('remote_')));
-const sectionA = sections.find((s) => s.agentId === 'sess-a');
-check('skills section injected', !!sectionA && sectionA.text.includes('session_search'));
+const noticeA = sections.find((s) => s.agentId === 'sess-a' && s.name === 'tool-economizer:pruned-tools');
+check('pruned notice injected', !!noticeA && noticeA.text.includes('session_search'));
+check('pruned notice has restore instruction', !!noticeA && noticeA.text.includes('economizer restore_tool'));
+check('pruned notice is one short sentence', !!noticeA && !noticeA.text.includes('\n') && noticeA.text.startsWith('以下工具已精简'));
+check('no lessons section without confirmed lessons', !sections.some((s) => s.agentId === 'sess-a' && s.name === 'tool-economizer:micro-skills'));
 console.log(`session A pruned ${deniedA.length} tools`);
 
 // --- 会话 A 用了 session_search（被精简的工具居然被调了？不应该，
@@ -135,12 +139,16 @@ currentAgent = agentC;
 const p3 = await exec({ action: 'lesson_confirm', id: lessonId });
 check('3rd session confirms', p3.status === 'confirmed' && p3.seenSessions === 3);
 
-// --- 会话 D 创建：已确认的经验应注入 ---
+// --- 会话 D 创建：已确认的经验应注入；已恢复的 session_search 应从
+// 提示名单里消失（pin 住了），其它被精简工具仍在名单里 ---
 const agentD = { id: 'sess-d', ctx: makeAgentCtx('sess-d') };
 currentAgent = agentD;
 await handlers['agent/created'][0]({ agent: agentD, source: 'create' });
-const sectionD = sections.find((s) => s.agentId === 'sess-d');
+const sectionD = sections.find((s) => s.agentId === 'sess-d' && s.name === 'tool-economizer:micro-skills');
 check('confirmed lesson injected in new session', !!sectionD && sectionD.text.includes('先查端口再断定服务挂了'));
+const noticeD = sections.find((s) => s.agentId === 'sess-d' && s.name === 'tool-economizer:pruned-tools');
+check('restored tool gone from next session notice', !!noticeD && !noticeD.text.includes('session_search'));
+check('other pruned tools still in next session notice', !!noticeD && noticeD.text.includes('schedule_create'));
 
 // --- lesson_list / reject ---
 const list = await exec({ action: 'lesson_list' });

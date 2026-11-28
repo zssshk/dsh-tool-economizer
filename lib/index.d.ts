@@ -9,9 +9,11 @@
  *      把它们从该 agent 的模型上下文里拿掉。restrict 是“作用域限制”，
  *      不注销工具本身：原工具仍在注册表里，随时可恢复；agent 销毁时
  *      限制随作用域自动撤销。
- *    - 精简是可见的：被拿掉的工具名写进本会话的系统提示词段，agent
- *      随时能用 economizer 工具（restore_tool / restore_all）拿回来；
- *      拿回来的工具会被 pin 住，以后不再自动精简。
+ *    - 精简是可见的：被拿掉的工具名不在 header 里，但名字会以一句
+ *      很短的提示写进本会话的系统提示词段（tool-economizer:pruned-tools，
+ *      order 845）：只列名字、不带定义，讲清用 economizer restore_tool
+ *      恢复；被精简工具为空时不注入。模型知道这些工具存在，需要时自己
+ *      调 restore_tool 拿回来；拿回来的工具会被 pin 住，以后不再自动精简。
  * 2. 记经验（micro-skills）
  *    - agent 在会话里发现重复犯错、或被用户纠正时，调 economizer
  *      lesson_propose 记一条；同一条经验在 ≥3 个不同会话出现（提议
@@ -32,7 +34,7 @@ import type { Context } from '@deepseek-ai/cordis';
 import z from '@deepseek-ai/schemastery';
 export declare const name = "dsh-tool-economizer";
 export declare const inject: string[];
-export declare const VERSION = "0.1.0";
+export declare const VERSION = "0.1.2";
 /** 插件配置：全部可选，未填时用默认值（见 resolveSettings）。 */
 export interface Config {
     /** 总开关（默认 true）。关掉后插件只跟踪、不精简、不注入经验。 */

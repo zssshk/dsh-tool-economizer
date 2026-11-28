@@ -112,30 +112,30 @@ return state.lessons
 .sort((a, b) => (a.updatedAt < b.updatedAt? 1: -1));
 }
 
+export function renderPrunedNotice(prunedNames: readonly string[]): string {
+  if (prunedNames.length === 0) return '';
+  return `以下工具已精简（定义不在上下文中），如需使用请用 economizer restore_tool 恢复：${prunedNames.join('、')}。`;
+}
+
 /**
-* 渲染注入段：已确认的经验 + 本会话被精简的工具名单（让 agent 知道
-* 哪些工具被拿掉了、以及如何拿回来——精简是可见的，不是静默消失）。
-* 两者都空时返回 ''（空段不贡献内容）。
+* 渲染注入段：已确认的经验。
+* 被精简的工具名单不在这里——它有自己独立的短提示段
+*（renderPrunedNotice，tool-economizer:pruned-tools），一句
+* 话讲清名字和恢复办法；经验段只讲经验。
+* 没有已确认的经验时返回 ''（空段不贡献内容）。
 */
 export function renderSkillsSection(
-state: EconomizerState,
-prunedNames: readonly string[],
-maxInjectedSkills: number,
+  state: EconomizerState,
+  maxInjectedSkills: number,
 ): string {
-const lines: string[] = [];
-const confirmed = confirmedLessons(state).slice(0, maxInjectedSkills);
-if (confirmed.length > 0) {
-lines.push('');
-for (const lesson of confirmed) {
-const text = truncate(lesson.text, MAX_INJECTED_LESSON_CHARS);
-lines.push(`- ${lesson.title}：${text}`);
-}
-}
-if (prunedNames.length > 0) {
-lines.push(
-'',
-);
-lines.push(prunedNames.join('、'));
-}
-return lines.join('\n');
+  const lines: string[] = [];
+  const confirmed = confirmedLessons(state).slice(0, maxInjectedSkills);
+  if (confirmed.length > 0) {
+    lines.push('');
+    for (const lesson of confirmed) {
+      const text = truncate(lesson.text, MAX_INJECTED_LESSON_CHARS);
+      lines.push(`- ${lesson.title}：${text}`);
+    }
+  }
+  return lines.join('\n');
 }

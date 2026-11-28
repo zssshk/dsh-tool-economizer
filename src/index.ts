@@ -9,9 +9,11 @@
  *      把它们从该 agent 的模型上下文里拿掉。restrict 是“作用域限制”，
  *      不注销工具本身：原工具仍在注册表里，随时可恢复；agent 销毁时
  *      限制随作用域自动撤销。
- *    - 精简是可见的：被拿掉的工具名写进本会话的系统提示词段，agent
- *      随时能用 economizer 工具（restore_tool / restore_all）拿回来；
- *      拿回来的工具会被 pin 住，以后不再自动精简。
+ *    - 精简是可见的：被拿掉的工具名不在 header 里，但名字会以一句
+ *      很短的提示写进本会话的系统提示词段（tool-economizer:pruned-tools，
+ *      order 845）：只列名字、不带定义，讲清用 economizer restore_tool
+ *      恢复；被精简工具为空时不注入。模型知道这些工具存在，需要时自己
+ *      调 restore_tool 拿回来；拿回来的工具会被 pin 住，以后不再自动精简。
  * 2. 记经验（micro-skills）
  *    - agent 在会话里发现重复犯错、或被用户纠正时，调 economizer
  *      lesson_propose 记一条；同一条经验在 ≥3 个不同会话出现（提议
@@ -53,12 +55,13 @@ import {
   confirmLesson,
   proposeLesson,
   rejectLesson,
+  renderPrunedNotice,
   renderSkillsSection,
 } from './lessons.js';
 
 export const name = 'dsh-tool-economizer';
 export const inject = ['tools', 'systemPrompt', 'agents'];
-export const VERSION = '0.1.1';
+export const VERSION = '0.1.2';
 
 /** 插件配置：全部可选，未填时用默认值（见 resolveSettings）。 */
 export interface Config {
@@ -289,8 +292,26 @@ export function apply(ctx: Context, config: Config): void {
       }
     }
 
-    if (settings.microSkillsEnabled || prunedNames.length > 0) {
-      const text = renderSkillsSection(state, prunedNames, settings.maxInjectedSkills);
+    // 被精简工具的名字提示：独立的短段，只列名字、不带定义，讲清恢复
+    // 办法；与经验段分开，模型一眼能看到。空名单不注入。
+    if (prunedNames.length > 0) {
+      const notice = renderPrunedNotice(prunedNames);
+      if (notice) {
+        try {
+          agent.ctx.systemPrompt.section({
+            name: 'tool-economizer:pruned-tools',
+            order: 845,
+            text: notice,
+            interpolate: false,
+          });
+        } catch (error) {
+          log(`failed to inject pruned-tools notice for agent ${agent.id} (${String(error)})`);
+        }
+      }
+    }
+
+    if (settings.microSkillsEnabled) {
+      const text = renderSkillsSection(state, settings.maxInjectedSkills);
       if (text) {
         try {
           agent.ctx.systemPrompt.section({
@@ -543,7 +564,7 @@ export function apply(ctx: Context, config: Config): void {
   ctx.tools.register(defineTool({
     name: 'economizer',
     description:
-      'Manage dsh-tool-economizer: tool pruning + micro-skills. Actions: status (pruning stats, repeated failures); restore_tool {name} (bring back one pruned tool, pinned); restore_all (bring back all pruned tools, pinned); unpin_tool {name}; lesson_propose {title, text} (record a repeated mistake / user correction as a cross-session lesson; needs 3 sessions to confirm); lesson_confirm {id}; lesson_reject {id}; lesson_list. Pruned tools are hidden from the model context to save tokens and are listed in the system prompt.',
+      'Manage dsh-tool-economizer: tool pruning + micro-skills. Actions: status (pruning stats, repeated failures); restore_tool {name} (bring back one pruned tool, pinned); restore_all (bring back all pruned tools, pinned); unpin_tool {name}; lesson_propose {title, text} (record a repeated mistake / user correction as a cross-session lesson; needs 3 sessions to confirm); lesson_confirm {id}; lesson_reject {id}; lesson_list. Pruned tools are hidden from the model context to save tokens; their names are listed at the start of each session with restore instructions, so call restore_tool when one is needed.',
     parameters: {
       action: {
         type: 'string',

@@ -39,10 +39,13 @@ export declare function confirmLesson(state: EconomizerState, id: string, sessio
 export declare function rejectLesson(state: EconomizerState, id: string): Lesson | undefined;
 /** 已确认的 lesson，按确认时间倒序（最新的在前）。 */
 export declare function confirmedLessons(state: EconomizerState): Lesson[];
+export declare function renderPrunedNotice(prunedNames: readonly string[]): string;
 /**
-* 渲染注入段：已确认的经验 + 本会话被精简的工具名单（让 agent 知道
-* 哪些工具被拿掉了、以及如何拿回来——精简是可见的，不是静默消失）。
-* 两者都空时返回 ''（空段不贡献内容）。
+* 渲染注入段：已确认的经验。
+* 被精简的工具名单不在这里——它有自己独立的短提示段
+*（renderPrunedNotice，tool-economizer:pruned-tools），一句
+* 话讲清名字和恢复办法；经验段只讲经验。
+* 没有已确认的经验时返回 ''（空段不贡献内容）。
 */
-export declare function renderSkillsSection(state: EconomizerState, prunedNames: readonly string[], maxInjectedSkills: number): string;
+export declare function renderSkillsSection(state: EconomizerState, maxInjectedSkills: number): string;
 //# sourceMappingURL=lessons.d.ts.map

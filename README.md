@@ -27,13 +27,19 @@ DSH 原生插件：把微软 TokenEconomizer（arXiv:2610.22732）的两套机�
 
 **硬保护（写死在代码里，配置改不了）：** `ui_*`、`remote_*`、`redteam_*`、`economizer_*`、`poc_*`、`mcp__*` 前缀，以及 `glob`、`grep`、`bash`、`read`、`write`、`edit`、`economizer`、`send_message`、`ask_user_question`、`ask_user`、`subagent_fork`、`skill`。`remote_*` 是 ds-harness-remote 编译进 dist 的一部分，没有单独开关；`ui_*` 是用户明确要用的富 UI 渲染；`redteam_*` 是红队功能；`glob`/`grep` 是写代码用的。配置里的 `neverPrune` 只能往这个清单上加，不能减。
 
+**被精简工具的名字提示（v0.1.2）：** 只拿掉定义、把名字留下来。每个 agent 创建时，插件以独立的短系统提示词段（`tool-economizer:pruned-tools`，order 845）注入一句提示，只列被精简工具的名字、不带定义：
+
+> 以下工具已精简（定义不在上下文中），如需使用请用 economizer restore_tool 恢复：session_search、schedule_create、……。
+
+模型知道这些工具存在，需要时自己调 `economizer restore_tool` 恢复，不用用户记、不用用户开口；恢复的工具会被钉住，以后不再自动精简。名字才几个 token，省 token 的大头（完整定义）还在。被精简工具为空时不注入这句。
+
 ### 2. 记经验（micro-skills）
 
 跨会话重复出现的教训（agent 反复犯的错、用户纠正过的事）记成本地小文件；新会话开始时把相关的经验注入系统提示词。
 
 - 任何人（用户或 agent）都可以用 `economizer` 工具提议一条经验（`lesson_propose`，标题 + 内容）。
 - 同一条经验在 **3 个不同会话**（`confirmSessions`，默认 3）里被确认后生效；被反驳的（`lesson_reject`）永不注入。
-- 生效的经验在新会话开始时注入系统提示词（`tool-economizer:micro-skills` 段，order 850），最多 5 条，每条 ≤280 字符；同时注入当前被精简的工具名列表和恢复办法。
+- 生效的经验在新会话开始时注入系统提示词（`tool-economizer:micro-skills` 段，order 850），最多 5 条，每条 ≤280 字符。经验段只讲经验，被精简的工具名在独立的提示段里（见上）。
 - 插件**不会**自动从失败记录生成经验文本——失败只记签名备查，经验必须由人或模型显式提议。避免把噪声写进提示词。
 
 ## 管理工具
@@ -89,7 +95,7 @@ dsh plugin --profile web install
 sudo systemctl restart dsh-web.service
 ```
 
-验证：`journalctl -u dsh-web.service | grep tool-economizer` 应出现 `loaded v0.1.0 …`；下一个新会话创建时出现 `pruned N tools (~X tokens/request)`；会话文件的 `request/header` 里工具数应下降、被精简的工具名不在其中、`economizer` 在其中。
+验证：`journalctl -u dsh-web.service | grep tool-economizer` 应出现 `loaded v0.1.2 …`；下一个新会话创建时出现 `pruned N tools (~X tokens/request)`；会话文件的 `request/header` 里工具数应下降、被精简的工具名不在其中、`economizer` 在其中；会话的系统提示词里应有那句只列被精简工具名字的提示。
 
 ## 实测验证（2026-11-28，DSH 服务器，headless profile 临时装插件验证）
 
@@ -98,6 +104,13 @@ sudo systemctl restart dsh-web.service
 - 模型现场调用 `economizer` → `restore_tool team_task_list`，返回 `ok: true, pinned: true`；下个新会话精简数 8→7，被恢复的工具回到 header。
 - 状态跨会话正常结算（sessionsObserved 25→28）。
 - web profile 的种子推算：首日精简 30 个工具，约 4,582 tokens/请求；下个真实 web 会话的 header 是最终复核点。
+
+### v0.1.2 隔离验证（2026-11-28，临时 DSH_HOME `/tmp/econ-v012-home`，测试 profile，生产 0 写入，验证完已删，生产会话数仍 25）
+
+- 新会话的系统提示词里确有那句提示，只列 8 个被精简工具名 + 恢复办法；header 20 个工具，8 个被精简全不在、`economizer` 在。
+- 任务“列出当前的团队任务。”（没提工具名）：模型第一步就是 `economizer restore_tool team_task_list`，随后调了 3 次 `team_task_list`；状态里 `pinned: true`。
+- 恢复后下个新会话：其余被恢复的工具（create_goal、get_goal、update_goal、working_directory）回到 header；被精简名单为空时不注入提示。
+- 附注：`team_task_*` 4 个工具在 headless 的工具集里本身有时不出现——关掉精简再跑一遍对照，header 仍是 24 个、仍无 `team_task_*`，与插件无关（应是 team 插件按上下文注册）；pin 已记，team 插件暴露它们时即不精简。
 
 ## 边界
 
