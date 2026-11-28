@@ -58,7 +58,7 @@ import {
 
 export const name = 'dsh-tool-economizer';
 export const inject = ['tools', 'systemPrompt', 'agents'];
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 
 /** 插件配置：全部可选，未填时用默认值（见 resolveSettings）。 */
 export interface Config {
