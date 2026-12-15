@@ -270,7 +270,13 @@ export function apply(ctx: Context, config: Config): void {
     if (settings.pruningEnabled) {
       let knownNames: string[] = [];
       try {
-        knownNames = ctx.tools.definitions().map((d) => d.name);
+        // dsh 0.3 把 ToolsService.definitions() 换成了 getAll()；0.2 仍只有 definitions()。
+        const tools = ctx.tools as unknown as {
+          getAll?: () => readonly { name: string }[];
+          definitions?: () => readonly { name: string }[];
+        };
+        const listed = typeof tools.getAll === 'function' ? tools.getAll() : (tools.definitions?.() ?? []);
+        knownNames = listed.map((d) => d.name);
       } catch (error) {
         log(`failed to list tools (${String(error)}), skipping prune for agent ${agent.id}`);
       }
