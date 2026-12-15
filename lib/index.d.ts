@@ -34,7 +34,7 @@ import type { Context } from '@deepseek-ai/cordis';
 import z from '@deepseek-ai/schemastery';
 export declare const name = "dsh-tool-economizer";
 export declare const inject: string[];
-export declare const VERSION = "0.1.2";
+export declare const VERSION = "0.1.3";
 /** 插件配置：全部可选，未填时用默认值（见 resolveSettings）。 */
 export interface Config {
     /** 总开关（默认 true）。关掉后插件只跟踪、不精简、不注入经验。 */
