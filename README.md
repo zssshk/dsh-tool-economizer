@@ -95,7 +95,7 @@ dsh plugin --profile web install
 sudo systemctl restart dsh-web.service
 ```
 
-验证：`journalctl -u dsh-web.service | grep tool-economizer` 应出现 `loaded v0.1.2 …`；下一个新会话创建时出现 `pruned N tools (~X tokens/request)`；会话文件的 `request/header` 里工具数应下降、被精简的工具名不在其中、`economizer` 在其中；会话的系统提示词里应有那句只列被精简工具名字的提示。
+验证：`journalctl -u dsh-web.service | grep tool-economizer` 应出现 `loaded v0.1.3 …`；下一个新会话创建时出现 `pruned N tools (~X tokens/request)`；会话文件的 `request/header` 里工具数应下降、被精简的工具名不在其中、`economizer` 在其中；会话的系统提示词里应有那句只列被精简工具名字的提示。
 
 ## 实测验证（2026-11-28，DSH 服务器，headless profile 临时装插件验证）
 

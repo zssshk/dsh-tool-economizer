@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.1.3 — 2026-12-15
+
+- 适配 DSH 0.3.0-rc.2：`engines.dsh` 放宽到 `>=0.2.2-rc.5 <0.4.0-0`，peerDependencies 同步放宽（cordis `>=4.1.0 <5`、schemastery `>=3.19.0 <4`、dsh-* `>=0.2.2-rc.5 <0.4.0-0`），devDependencies 升到 0.3.0-rc.2 / cordis 4.2.0 / schemastery 3.20.0。
+- 0.3 把 `ToolsService.definitions()` 换成了 `getAll()`：改为 `getAll()` 优先、`definitions()` 兜底，两代宿主都能列出工具。
+- 其余不变。
+
 ## 0.1.2 — 2026-11-28
 
 - 被精简工具名字注入：新会话开始时以独立的短系统提示词段（`tool-economizer:pruned-tools`，order 845）注入一句提示，只列被精简工具的名字、不带定义，并讲清恢复办法：“以下工具已精简（定义不在上下文中），如需使用请用 economizer restore_tool 恢复：<名字列表>。”模型知道这些工具存在，需要时自己调 `restore_tool` 恢复，不用用户记。被精简工具为空时不注入。经验段（`tool-economizer:micro-skills`）不再裸列名字，只讲已确认的经验。
